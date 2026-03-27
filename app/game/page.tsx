@@ -296,7 +296,7 @@ export default function GamePage() {
           {/* 왼쪽: 제목 + 페이즈 */}
           <div className="flex-1 min-w-0">
             <p className="font-bold text-base leading-tight truncate">
-              {quiz?.title ?? "퀴즈 대기 중"}
+              {quiz ? "🎵 찬양 퀴즈" : "퀴즈 대기 중"}
             </p>
             <p className="text-amber-200 text-xs mt-0.5">
               {player.name} · {group?.name ?? ""}

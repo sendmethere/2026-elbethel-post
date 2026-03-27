@@ -546,6 +546,15 @@ export default function AdminGamePage() {
           <div>
             <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-1">아이템 — {activeGroupLabel}</p>
             <div className="grid grid-cols-3 gap-1">
+            <button
+                onClick={revealRandom}
+                disabled={!quiz}
+                className="flex flex-col items-center justify-center aspect-square rounded-lg border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors gap-0.5 p-1"
+              >
+                <span className="text-xl">🎲</span>
+                <span className="text-[9px] text-amber-700 font-semibold leading-tight text-center">랜덤 글자</span>
+                <span className="text-[9px] text-amber-500">-100원</span>
+              </button>
               <button
                 onClick={() => setRevealDialogOpen(true)}
                 disabled={!quiz}
@@ -554,15 +563,6 @@ export default function AdminGamePage() {
                 <span className="text-xl">🎯</span>
                 <span className="text-[9px] text-amber-700 font-semibold leading-tight text-center">원하는 칸</span>
                 <span className="text-[9px] text-amber-500">-200원</span>
-              </button>
-              <button
-                onClick={revealRandom}
-                disabled={!quiz}
-                className="flex flex-col items-center justify-center aspect-square rounded-lg border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors gap-0.5 p-1"
-              >
-                <span className="text-xl">🎲</span>
-                <span className="text-[9px] text-amber-700 font-semibold leading-tight text-center">랜덤 글자</span>
-                <span className="text-[9px] text-amber-500">-100원</span>
               </button>
               <button
                 onClick={() => setConsonantDialogOpen(true)}
@@ -623,7 +623,8 @@ export default function AdminGamePage() {
             onChange={(e) => setChallengeInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submitChallenge(); } }}
             placeholder="팀이 말한 단어 입력 후 Enter"
-            className="border-red-200 text-lg h-11 flex-1 font-medium"
+            className="border-red-200 h-13 flex-1 font-bold"
+            style={{ fontSize: "1.25rem" }}
           />
           <span className="text-sm text-gray-400 shrink-0 whitespace-nowrap">
             {filteredHistory.length + 1}번째 도전 중
